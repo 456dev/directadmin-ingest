@@ -2,7 +2,7 @@ async function callDirectAdminAPI(env: Env, path: string, data: RequestInit<Requ
   data.headers = {
     ...data.headers,
     Authorization: `Basic ${btoa(env.DIRECTADMIN_LOGIN_USERNAME + ":" + env.DIRECTADMIN_LOGIN_TOKEN)}`,
-    "User-Agent": "DirectAdminEmailLogsIngester - github.com/0456456/directadmin-ingest " + env.DEPLOYMENT_USERAGENT_CONTACT,
+    "User-Agent": "DirectAdminEmailLogsIngester - github.com/456dev/directadmin-ingest " + env.DEPLOYMENT_USERAGENT_CONTACT,
   };
   return fetch(env.DIRECTADMIN_BASE_URL + path, data);
 }
@@ -83,7 +83,7 @@ export async function getEmailLogs(
     params.set("type", type);
   }
 
-  const response = await callDirectAdminAPI(env, "/api/email-logs" + "?" + params.toString());
+  const response = await callDirectAdminAPI(env, "/api/email-logs/user" + "?" + params.toString());
 
   return response.json().catch((err) => {
     console.error("worker catch in json parsing", err);
